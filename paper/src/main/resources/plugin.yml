@@ -7,6 +7,7 @@ commands:
     description: Messwerte anzeigen, Verlauf prüfen und persönliche Anzeige einstellen.
     usage: /servermonitor help
 permissions:
+  servermonitor.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   servermonitor.use:
     description: Erlaubt Spielern die Nutzung des Servermonitors
     default: op
@@ -16,6 +17,7 @@ permissions:
   servermonitor.admin:
     default: op
     children:
+      servermonitor.update: true
       servermonitor.use: true
       servermonitor.reload: true
       servermonitor.diagnostics: true

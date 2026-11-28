@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
+    private de.lightrixx.servermonitor.update.PluginUpdater updater;
     private final Map<UUID, MonitorEinstellungen.Anzeige> anzeigen = new HashMap<>();
     private final Map<UUID, BossBar> bars = new HashMap<>();
     private NamespacedKey modeKey;
@@ -34,6 +35,9 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
     private boolean messFehler;
 
     @Override public void onEnable() {
+        for (String zeile : de.lightrixx.servermonitor.util.StartBanner.zeilen(getPluginMeta().getVersion(), getServer().getName())) {
+            getSLF4JLogger().info(zeile);
+        }
         modeKey = new NamespacedKey(this, "display_mode");
         alertKey = new NamespacedKey(this, "alerts");
         enabledKey = new NamespacedKey(this, "display_enabled");
@@ -48,6 +52,7 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
         if (command == null) throw new IllegalStateException("Befehl /servermonitor fehlt.");
         command.setExecutor(this);
         command.setTabCompleter((sender, cmd, alias, args) -> vorschlaege(sender, args));
+        updater = de.lightrixx.servermonitor.update.PluginUpdater.starten(this, getFile().toPath(), "servermonitor", "servermonitor.update");
         getServer().getPluginManager().registerEvents(this, this);
         starten();
         getSLF4JLogger().info("ServerMonitor {} aktiviert.", getPluginMeta().getVersion());
@@ -216,6 +221,7 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
     }
     @EventHandler public void onQuit(PlayerQuitEvent event) { stop(event.getPlayer()); }
     @Override public void onDisable() {
+        if (updater != null) updater.beenden();
         if (task != null) task.cancel();
         for (Player player : getServer().getOnlinePlayers()) stop(player);
         anzeigen.clear(); bars.clear();

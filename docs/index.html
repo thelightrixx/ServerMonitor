@@ -548,8 +548,8 @@ details>div{padding:14px 18px 2px}
 :root[data-project="ServerMonitor"][data-theme="dark"]{--accent:#58d1df;--accent-ink:#88e1eb;--accent-soft:#102e33;--link:#88e1eb;--focus:#88e1eb;--chrome-active:#102e33}
 :root[data-project="SimplePlots"]{--accent:#187850;--accent-ink:#12613f;--accent-soft:#e8f5ee;--link:#12613f;--focus:#12613f}
 :root[data-project="SimplePlots"][data-theme="dark"]{--accent:#67d6a0;--accent-ink:#86e3b5;--accent-soft:#112a20;--link:#86e3b5;--focus:#86e3b5;--chrome-active:#112a20}
-:root[data-project="VcExtension"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
-:root[data-project="VcExtension"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
+:root[data-project="AdvancedSVC"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
+:root[data-project="AdvancedSVC"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
 </style>
 </head>
 <body>
@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#087784"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="15" rx="2"/><path d="M10 24h8M14 20v4M7 13h3l2-5 4 9 2-4h3"/></g></svg>ServerMonitor <small>Handbuch</small></button>
-  <span class="ver">v1.2.0</span>
+  <span class="ver">v1.2.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,7 +586,7 @@ details>div{padding:14px 18px 2px}
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.0">Release v1.2.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.2.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.2.0-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.1">Release v1.2.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.2.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.2.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
@@ -603,11 +603,12 @@ details>div{padding:14px 18px 2px}
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor [on|off]</code></td><td>Anzeige umschalten oder ausdrücklich schalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor actionbar|chat|bossbar</code></td><td>Persönlichen Modus wählen und einschalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor once</code></td><td>Momentaufnahme; auch Konsole.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor history</code></td><td>Zusammenfassung des begrenzten Messverlaufs.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor alerts on|off</code></td><td>Persönlichen Warnempfang speichern.</td><td>servermonitor.use + servermonitor.alerts</td></tr><tr><td><code>/servermonitor reload</code></td><td>Einstellungen und Texte gemeinsam neu laden.</td><td>servermonitor.use + servermonitor.reload</td></tr><tr><td><code>/servermonitor diagnostics</code></td><td>Anzeigen, Verlauf und Messintervall prüfen.</td><td>servermonitor.use + servermonitor.diagnostics</td></tr><tr><td><code>/servermonitor version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>servermonitor.use</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor [on|off]</code></td><td>Anzeige umschalten oder ausdrücklich schalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor actionbar|chat|bossbar</code></td><td>Persönlichen Modus wählen und einschalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor once</code></td><td>Momentaufnahme; auch Konsole.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor history</code></td><td>Zusammenfassung des begrenzten Messverlaufs.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor alerts on|off</code></td><td>Persönlichen Warnempfang speichern.</td><td>servermonitor.use + servermonitor.alerts</td></tr><tr><td><code>/servermonitor reload</code></td><td>Einstellungen und Texte gemeinsam neu laden.</td><td>servermonitor.use + servermonitor.reload</td></tr><tr><td><code>/servermonitor diagnostics</code></td><td>Anzeigen, Verlauf und Messintervall prüfen.</td><td>servermonitor.use + servermonitor.diagnostics</td></tr><tr><td><code>/servermonitor version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>servermonitor.update</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Basisrecht für Anzeige und Abfragen.</td></tr><tr><td><code>servermonitor.alerts</code></td><td>op</td><td>Lastwarnungen empfangen und persönlich schalten.</td></tr><tr><td><code>servermonitor.reload</code></td><td>op</td><td>Konfiguration und Nachrichten übernehmen.</td></tr><tr><td><code>servermonitor.diagnostics</code></td><td>op</td><td>Monitor-Betrieb prüfen.</td></tr><tr><td><code>servermonitor.admin</code></td><td>op</td><td>Bündelt die Monitorrechte.</td></tr></tbody></table></div>
+<p><code>servermonitor.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
@@ -649,6 +650,30 @@ version: &#x27;&lt;gray&gt;ServerMonitor &lt;version&gt; · Paper &lt;paper&gt; 
 diagnostics: &#x27;&lt;gray&gt;&lt;anzeigen&gt; Anzeigen · &lt;bossbars&gt; Bossbars · &lt;messpunkte&gt; Messpunkte · Intervall &lt;ticks&gt; Ticks · Warnungen &lt;warnungen&gt;&#x27;
 help: &#x27;&lt;gray&gt;/servermonitor [on|off|actionbar|chat|bossbar|once|history|alerts on|alerts off|reload|version|diagnostics]&#x27;
 measurement-unavailable: &#x27;&lt;yellow&gt;Die Server-API liefert gerade keine gültige Messung. Bitte gleich erneut versuchen.&lt;/yellow&gt;&#x27;</pre>
+<h2 data-anchor="update-einstellungen">Update-Einstellungen</h2>
+<p><code>config/updates.yml</code> steuert automatische Prüfungen und die zugehörigen Nachrichten. Änderungen mit <code>/servermonitor update reload</code> übernehmen.</p>
+<pre data-lang="yaml" data-source="paper/src/main/resources/config/updates.yml"># Prüfen ist automatisch möglich. Heruntergeladen wird nur mit update apply confirm.
+aktiviert: true
+beim-start-pruefen: true
+intervall-minuten: 60
+# Es werden ausschließlich stabile Releases des eigenen GitHub-Repositories verwendet.
+# Diese Datei separat mit /servermonitor update reload neu laden.
+nachrichten:
+  prefix: &#x27;&lt;dark_gray&gt;[&lt;/dark_gray&gt;&lt;#58d1df&gt;ServerMonitor&lt;/#58d1df&gt;&lt;dark_gray&gt;]&lt;/dark_gray&gt; &#x27;
+  kein-recht: &#x27;&lt;red&gt;Dazu fehlt dir das Update-Recht.&lt;/red&gt;&#x27;
+  status: &#x27;&lt;gray&gt;Stand: &lt;state&gt; · Installiert: &lt;current&gt; · Verfügbar: &lt;available&gt; · Vorbereitet: &lt;staged&gt;&lt;/gray&gt;&#x27;
+  hilfe: &#x27;&lt;gray&gt;&lt;command&gt; update check|status|apply confirm|reload&lt;/gray&gt;&#x27;
+  deaktiviert: &#x27;&lt;yellow&gt;Die Updatefunktion ist in config/updates.yml ausgeschaltet.&lt;/yellow&gt;&#x27;
+  neu-geladen: &#x27;&lt;green&gt;Update-Einstellungen und Texte neu geladen.&lt;/green&gt;&#x27;
+  reload-fehler: &#x27;&lt;red&gt;Die Update-Datei ist ungültig. Bisherige Werte gelten weiter; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;
+  verfuegbar: &#x27;&lt;green&gt;&lt;version&gt; ist verfügbar. Mit &lt;command&gt; update apply confirm für den nächsten Start vorbereiten.&lt;/green&gt;&#x27;
+  aktuell: &#x27;&lt;gray&gt;Du verwendest die aktuelle stabile Version &lt;version&gt;.&lt;/gray&gt;&#x27;
+  zuerst-pruefen: &#x27;&lt;yellow&gt;Bitte zuerst &lt;command&gt; update check ausführen. Ein Prüfergebnis gilt 15 Minuten.&lt;/yellow&gt;&#x27;
+  ordner-deaktiviert: &#x27;&lt;red&gt;Papers Update-Ordner ist deaktiviert. In bukkit.yml einen eigenen Update-Ordner einrichten.&lt;/red&gt;&#x27;
+  laedt: &#x27;&lt;gray&gt;&lt;version&gt; wird heruntergeladen und geprüft.&lt;/gray&gt;&#x27;
+  vorbereitet: &#x27;&lt;green&gt;&lt;version&gt; liegt geprüft im Update-Ordner. Paper übernimmt es beim nächsten normalen Serverstart.&lt;/green&gt;&#x27;
+  laeuft: &#x27;&lt;yellow&gt;Eine Update-Prüfung oder ein Download läuft bereits.&lt;/yellow&gt;&#x27;
+  fehler: &#x27;&lt;red&gt;Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
@@ -657,6 +682,14 @@ measurement-unavailable: &#x27;&lt;yellow&gt;Die Server-API liefert gerade keine
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
 <h1>Einstellungen ändern und Updates einspielen</h1><p>Für Änderungen an Anzeige, Intervall, Warnungen oder Texten genügt <code>/servermonitor reload</code>. Prüfe die Rückmeldung und danach <code>/servermonitor diagnostics</code>. Reload setzt die Warnbeobachtung neu an und erhält bestehende Anzeigen sowie die neuesten Verlaufspunkte.</p><p>Eine neue JAR wird bei gestopptem Server durch die passende Plattformvariante ersetzt. Persönliche Einstellungen bleiben erhalten. Warnungen mit <code>/servermonitor alerts off</code> auszuschalten betrifft nur den eigenen Empfang, nicht das Serverlog oder andere Spieler.</p>
+<h2 data-anchor="plugin-updates">Updates im Spiel oder über die Konsole</h2>
+<p>Mit <code>/servermonitor update check</code> suchst du nach einer neueren stabilen Version. <code>/servermonitor update status</code> zeigt die installierte, verfügbare und in dieser Sitzung vorbereitete Version. Ein Prüfergebnis gilt 15 Minuten. Erst <code>/servermonitor update apply confirm</code> lädt die gefundene JAR herunter.</p>
+<pre data-lang="cmd">/servermonitor update check
+/servermonitor update status
+/servermonitor update apply confirm</pre>
+<p>Der Download läuft im Hintergrund. Dateigröße, SHA-256 aus <code>SHA256SUMS.txt</code>, GitHubs Prüfsumme, Pluginname, Hauptklasse, Java-Bytecode und Paper-API werden geprüft. Die installierte Paper-Variante und der Dateiname bleiben erhalten. Die JAR kommt in Papers Update-Ordner; die laufende Datei bleibt unangetastet. Paper übernimmt sie beim nächsten normalen Serverstart. Der Befehl startet den Server nicht neu.</p>
+<p>Die Berechtigung dafür heißt <code>servermonitor.update</code> und gilt für die Konsole sowie im Spiel. OPs haben sie standardmäßig. Automatische Prüfungen lassen sich in <code>config/updates.yml</code> abschalten oder zeitlich ändern; automatische Downloads gibt es nicht. Diese Datei enthält auch die Update-Nachrichten und wird separat mit <code>/servermonitor update reload</code> geladen. Ein ungültiger Reload lässt die bisherigen Update-Einstellungen aktiv. Eigene Werte bleiben erhalten, fehlende Vorgaben werden beim Lesen ergänzt.</p>
+<p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
@@ -691,6 +724,10 @@ python scripts/prepare-release.py</pre>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-2-1">v1.2.1</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Updates lassen sich prüfen und nach Bestätigung für den nächsten normalen Serverstart vorbereiten. SHA-256, Plugin-Metadaten, Java-Version und Paper-Variante werden kontrolliert.</li><li>Eigenes Startbanner in der Akzentfarbe des Handbuchs.</li></ul>
+<p><strong>Update:</strong> Die passende JAR bei gestopptem Server ersetzen. Bestehende Daten und Einstellungen bleiben erhalten. Die neue Datei <code>config/updates.yml</code> enthält die Update-Einstellungen und ihre Texte.</p>
 <h2 data-anchor="v1-2-0">v1.2.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Persönlicher Anzeigemodus und Ein/Aus bleiben in den Spielerdaten erhalten.</li><li>Momentaufnahme und begrenzter Verlauf mit TPS über 1/5/15 Minuten, MSPT, Heap, Spielerzahl und Laufzeit.</li><li>Konfigurierbare Lastwarnungen mit Mindestdauer, Wiederholungsabstand und Erholungsmeldung; persönlicher Warnschalter, Diagnose und vollständiger Reload.</li></ul>
