@@ -53,6 +53,7 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
         command.setExecutor(this);
         command.setTabCompleter((sender, cmd, alias, args) -> vorschlaege(sender, args));
         updater = de.lightrixx.servermonitor.update.PluginUpdater.starten(this, getFile().toPath(), "servermonitor", "servermonitor.update");
+        de.lightrixx.servermonitor.command.FamilienBefehle.registrieren(this, this::senden);
         getServer().getPluginManager().registerEvents(this, this);
         starten();
         getSLF4JLogger().info("ServerMonitor {} aktiviert.", getPluginMeta().getVersion());
@@ -78,8 +79,8 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
     private void syntax(CommandSender sender, String syntax) { senden(sender, "syntax", Map.of("befehl", syntax)); }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("servermonitor.use")) { senden(sender, "no-permission"); return true; }
         String action = args.length == 0 ? "toggle" : args[0].toLowerCase(Locale.ROOT);
+        if (!List.of("help", "version", "reload", "diagnostics").contains(action) && !sender.hasPermission("servermonitor.use")) { senden(sender, "no-permission"); return true; }
         if (args.length > (action.equals("alerts") ? 2 : 1)) { senden(sender, "help"); return true; }
         switch (action) {
             case "help" -> senden(sender, "help");
@@ -97,10 +98,12 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
             case "reload" -> {
                 if (!sender.hasPermission("servermonitor.reload")) { senden(sender, "no-permission"); break; }
                 try {
+                    var nextUpdates = updater == null ? null : updater.vorbereiten();
                     var neu = MonitorOptionen.laden(this);
                     var neuerVerlauf = new MonitorVerlauf(neu.verlaufGroesse());
                     verlauf.snapshot().forEach(neuerVerlauf::add);
                     settings = neu; verlauf = neuerVerlauf; alarm = new MonitorAlarm();
+                    if (nextUpdates != null) updater.uebernehmen(nextUpdates);
                     starten();
                     senden(sender, "reloaded");
                 } catch (IllegalArgumentException failure) {
