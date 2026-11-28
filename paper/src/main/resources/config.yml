@@ -2,3 +2,18 @@
 update-interval-ticks: 10
 # actionbar, chat oder bossbar; /servermonitor schaltet die Anzeige ein und aus.
 display-mode: actionbar
+
+# Vorgabe für Spieler ohne eigene Wahl. Modus und Ein/Aus bleiben in den Spielerdaten erhalten.
+show-on-join: false
+# Begrenzter Verlauf im Arbeitsspeicher. Ein Neustart beginnt einen neuen Verlauf.
+history-samples: 120
+
+alerts:
+  enabled: false
+  tps-below: 17.5
+  mspt-above: 50.0
+  heap-percent-above: 90.0
+  # Ein kurzer Ausschlag löst noch keine Warnung aus.
+  minimum-seconds: 10
+  cooldown-seconds: 60
+  recovery-message: true

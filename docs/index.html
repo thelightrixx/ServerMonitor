@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#087784"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="15" rx="2"/><path d="M10 24h8M14 20v4M7 13h3l2-5 4 9 2-4h3"/></g></svg>ServerMonitor <small>Handbuch</small></button>
-  <span class="ver">v1.1.1</span>
+  <span class="ver">v1.2.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,44 +586,81 @@ details>div{padding:14px 18px 2px}
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.0">Release v1.2.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.2.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.2.0-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Die Anzeige einschalten</h1><p>Als OP kannst du die Anzeige direkt im Spiel starten. Andere Spieler brauchen <code>servermonitor.use</code>:</p><pre data-lang="cmd">/servermonitor</pre><p>Standardmäßig erscheinen die Werte in der Actionbar. Führe denselben Befehl noch einmal aus, um die Anzeige zu beenden. Nach dem Verlassen oder einem Serverneustart musst du sie erneut einschalten.</p>
+<h1>Anzeige und Momentaufnahme</h1><p>Als OP kannst du sofort beginnen. Andere Nutzer brauchen <code>servermonitor.use</code>.</p><pre>/servermonitor
+/servermonitor bossbar
+/servermonitor once
+/servermonitor history
+/servermonitor off</pre><p>Der erste Befehl schaltet die Anzeige um. Ein Modusname schaltet diesen Modus ein; <code>off</code> beendet die Anzeige. Die persönliche Wahl bleibt beim Verlassen und nach einem Neustart erhalten. Mit <code>once</code> und <code>history</code> lässt sich der Server auch über die Konsole prüfen.</p>
 </section>
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
-<h1>Die Werte lesen</h1><p><strong>Spieler</strong> ist die aktuelle Zahl der verbundenen Spieler. <strong>TPS</strong> ist Papers Mittelwert über eine Minute. Der Wert zeigt deshalb kurze Einbrüche verzögert. <strong>Heap</strong> bezeichnet den belegten Speicher der Java-Objekte in MiB, nicht den gesamten Speicherverbrauch des Serverprozesses.</p><p>Für die Bossbar wird die TPS auf einen Fortschritt von 0 bis 1 begrenzt. Die Farbe wechselt je nach TPS zwischen Grün, Gelb und Rot.</p><h2 data-anchor="anzeige">Eine Anzeige pro Spieler</h2><p>Ein erneuter Befehl beendet die laufende Anzeige. Sie wird auch entfernt, wenn der Spieler den Server verlässt, sein Nutzungsrecht verliert oder das Plugin deaktiviert wird. Die Messwerte werden nicht gespeichert.</p>
+<h1>Die Messwerte lesen</h1><p>TPS 1, 5 und 15 sind Papers Mittelwerte über die jeweilige Zahl von Minuten. Kurze Einbrüche wirken deshalb verzögert. MSPT ist die von Paper gemeldete mittlere Tickzeit in Millisekunden. Bei 20 TPS stehen je Tick ungefähr 50 ms zur Verfügung.</p><p>Heap zeigt belegte und maximal verfügbare Java-Objektspeicher in MiB. Dazu kommen Prozessspeicher wie native Bereiche und die JVM selbst. Spielerzahl und Laufzeit ergänzen die Momentaufnahme. Die Bossbar bildet die TPS der letzten Minute ab, mit 20 TPS als vollem Balken.</p><h2 data-anchor="anzeige">Persönliche Anzeige</h2><p>Jeder Spieler hat höchstens eine Anzeige. Ein Moduswechsel räumt die alte Bossbar oder Actionbar auf. Verlassen, Rechteverlust und Abschalten entfernen die laufende Anzeige. Ein gemeinsamer Taktgeber erfasst die Messwerte für alle Nutzer.</p><h2 data-anchor="verlauf">Begrenzter Verlauf</h2><p>Pro Messung wird ein Eintrag im Arbeitsspeicher behalten. Sobald <code>history-samples</code> erreicht ist, entfällt der älteste. <code>history</code> zeigt Zahl und Zeitspanne der Messpunkte, niedrigste TPS, mittlere MSPT und größten belegten Heap. Die Zeitspanne hängt vom Messintervall und tatsächlichen Servertempo ab.</p><h2 data-anchor="warnungen">Lastwarnungen</h2><p>Ein unterschrittener TPS-Wert oder eine überschrittene MSPT-/Heap-Grenze startet die gemeinsame Mindestdauer. Eine anhaltende Überschreitung löst die Warnung aus; weitere Meldungen warten den eingestellten Abstand ab. Sobald alle Grenzwerte wieder eingehalten sind, kann einmal eine Erholungsmeldung erscheinen. Die Warnungen werden geloggt und an berechtigte Spieler gesendet. Sie ersetzen keine Ursachenanalyse.</p>
 </section>
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor</code></td><td>Schaltet deine persönliche Anzeige ein oder aus. Nur im Spiel; keine Argumente.</td><td><code>servermonitor.use</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor [on|off]</code></td><td>Anzeige umschalten oder ausdrücklich schalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor actionbar|chat|bossbar</code></td><td>Persönlichen Modus wählen und einschalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor once</code></td><td>Momentaufnahme; auch Konsole.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor history</code></td><td>Zusammenfassung des begrenzten Messverlaufs.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor alerts on|off</code></td><td>Persönlichen Warnempfang speichern.</td><td>servermonitor.use + servermonitor.alerts</td></tr><tr><td><code>/servermonitor reload</code></td><td>Einstellungen und Texte gemeinsam neu laden.</td><td>servermonitor.use + servermonitor.reload</td></tr><tr><td><code>/servermonitor diagnostics</code></td><td>Anzeigen, Verlauf und Messintervall prüfen.</td><td>servermonitor.use + servermonitor.diagnostics</td></tr><tr><td><code>/servermonitor version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>servermonitor.use</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
-<h1>Permissions</h1>
-<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Erlaubt Spielern die Nutzung des Servermonitors</td></tr></tbody></table></div>
+<h1>Permissions</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Basisrecht für Anzeige und Abfragen.</td></tr><tr><td><code>servermonitor.alerts</code></td><td>op</td><td>Lastwarnungen empfangen und persönlich schalten.</td></tr><tr><td><code>servermonitor.reload</code></td><td>op</td><td>Konfiguration und Nachrichten übernehmen.</td></tr><tr><td><code>servermonitor.diagnostics</code></td><td>op</td><td>Monitor-Betrieb prüfen.</td></tr><tr><td><code>servermonitor.admin</code></td><td>op</td><td>Bündelt die Monitorrechte.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1><p>In <code>plugins/ServerMonitor/config.yml</code> wählst du die Anzeige für alle Nutzer. <code>display-mode</code> erlaubt <code>actionbar</code>, <code>chat</code> oder <code>bossbar</code>. Änderungen werden beim nächsten Serverstart geladen.</p><p><code>update-interval-ticks</code> legt den Abstand zwischen zwei Ausgaben fest: 1 bis 72000 Ticks, standardmäßig 10. Bei 20 TPS entsprechen 20 Ticks einer Sekunde. Wähle im Chatmodus einen größeren Abstand, damit er den Chat nicht mit Messwerten füllt. Ungültige Werte verhindern den Plugin-Start; der Grund steht im Log.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
+<h1>Messung, Anzeige und Warnungen</h1><p>Bearbeite <code>plugins/ServerMonitor/config.yml</code> und <code>messages.yml</code>. <code>/servermonitor reload</code> prüft beide Dateien vollständig. Bei einem Fehler bleibt der vorherige aktive Stand erhalten. Bestehende Zweizeilen-Konfigurationen bleiben verwendbar; neue Optionen erhalten ihre Vorgaben.</p><p><code>update-interval-ticks</code> erlaubt 1–72000 Ticks. Standard sind zehn Ticks, bei 20 TPS etwa eine halbe Sekunde. Für Chat-Ausgaben einen größeren Abstand wählen. Der Verlauf enthält 1–3600 Messpunkte. <code>show-on-join</code> ist die Vorgabe für Spieler ohne persönliche Ein/Aus-Wahl.</p><p>Warnungen sind zunächst deaktiviert. Die Vorgaben reagieren auf TPS unter 17,5, MSPT über 50 oder Heap über 90 Prozent, jeweils zehn Sekunden anhaltend. Zwischen Warnungen liegen mindestens 60 Sekunden. Alle Ausgaben unterstützen MiniMessage und die im Standard gezeigten Platzhalter.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
 update-interval-ticks: 10
 # actionbar, chat oder bossbar; /servermonitor schaltet die Anzeige ein und aus.
-display-mode: actionbar</pre>
+display-mode: actionbar
+
+# Vorgabe für Spieler ohne eigene Wahl. Modus und Ein/Aus bleiben in den Spielerdaten erhalten.
+show-on-join: false
+# Begrenzter Verlauf im Arbeitsspeicher. Ein Neustart beginnt einen neuen Verlauf.
+history-samples: 120
+
+alerts:
+  enabled: false
+  tps-below: 17.5
+  mspt-above: 50.0
+  heap-percent-above: 90.0
+  # Ein kurzer Ausschlag löst noch keine Warnung aus.
+  minimum-seconds: 10
+  cooldown-seconds: 60
+  recovery-message: true</pre><h2 data-anchor="texte">messages.yml</h2><pre data-lang="yaml" data-source="paper/src/main/resources/messages.yml">prefix: &#x27;&lt;dark_gray&gt;[&lt;aqua&gt;Monitor&lt;/aqua&gt;]&lt;/dark_gray&gt; &#x27;
+display: &#x27;&lt;gray&gt;Spieler &lt;white&gt;&lt;spieler&gt;&lt;/white&gt; | TPS &lt;white&gt;&lt;tps&gt;&lt;/white&gt; | MSPT &lt;white&gt;&lt;mspt&gt;&lt;/white&gt; | Heap &lt;white&gt;&lt;heap&gt;/&lt;heap-max&gt; MiB&lt;/white&gt;&lt;/gray&gt;&#x27;
+snapshot: &#x27;&lt;gray&gt;Spieler &lt;spieler&gt; · TPS 1/5/15 min: &lt;tps&gt;/&lt;tps5&gt;/&lt;tps15&gt; · MSPT &lt;mspt&gt; · Heap &lt;heap&gt;/&lt;heap-max&gt; MiB (&lt;heap-prozent&gt; %) · Laufzeit &lt;laufzeit&gt;&#x27;
+history: &#x27;&lt;gray&gt;&lt;messpunkte&gt; Messpunkte über &lt;zeitraum&gt; s · niedrigste TPS &lt;tps-min&gt; · mittlere MSPT &lt;mspt-mittel&gt; · höchster Heap &lt;heap-max&gt; MiB&#x27;
+enabled: &#x27;&lt;green&gt;Anzeige eingeschaltet: &lt;modus&gt;. /servermonitor off beendet sie.&#x27;
+disabled: &#x27;&lt;gray&gt;Anzeige ausgeschaltet.&#x27;
+mode: &#x27;&lt;green&gt;Dein Anzeigemodus ist jetzt &lt;modus&gt;. Die Wahl bleibt gespeichert.&#x27;
+alerts-enabled: &#x27;&lt;green&gt;Du erhältst Monitor-Warnungen, wenn sie in der Konfiguration aktiviert sind.&#x27;
+alerts-disabled: &#x27;&lt;gray&gt;Monitor-Warnungen für dich ausgeschaltet.&#x27;
+warning: &#x27;&lt;yellow&gt;Serverlast: &lt;ursache&gt; · TPS &lt;tps&gt; · MSPT &lt;mspt&gt; · Heap &lt;heap-prozent&gt; %&#x27;
+recovered: &#x27;&lt;green&gt;Die gemeldete Serverlast liegt wieder innerhalb der Grenzwerte.&#x27;
+no-permission: &#x27;&lt;red&gt;Dafür fehlt dir die Berechtigung.&#x27;
+player-only: &#x27;&lt;red&gt;Die persönliche Anzeige kannst du nur im Spiel ändern. Die Konsole kann /servermonitor once und history nutzen.&#x27;
+syntax: &#x27;&lt;yellow&gt;Verwendung: &lt;befehl&gt;&#x27;
+reloaded: &#x27;&lt;green&gt;Einstellungen und Nachrichten neu geladen. Laufende Anzeigen wurden übernommen.&#x27;
+reload-failed: &#x27;&lt;red&gt;Die Konfiguration konnte nicht geladen werden. Der bisherige Stand bleibt aktiv; Details stehen im Serverlog.&#x27;
+version: &#x27;&lt;gray&gt;ServerMonitor &lt;version&gt; · Paper &lt;paper&gt; · Java &lt;java&gt;&#x27;
+diagnostics: &#x27;&lt;gray&gt;&lt;anzeigen&gt; Anzeigen · &lt;bossbars&gt; Bossbars · &lt;messpunkte&gt; Messpunkte · Intervall &lt;ticks&gt; Ticks · Warnungen &lt;warnungen&gt;&#x27;
+help: &#x27;&lt;gray&gt;/servermonitor [on|off|actionbar|chat|bossbar|once|history|alerts on|alerts off|reload|version|diagnostics]&#x27;
+measurement-unavailable: &#x27;&lt;yellow&gt;Die Server-API liefert gerade keine gültige Messung. Bitte gleich erneut versuchen.&lt;/yellow&gt;&#x27;</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1><p>Nur <code>plugins/ServerMonitor/config.yml</code> muss gesichert werden. Messwerte und eingeschaltete Anzeigen sind vorübergehend. Es gibt keine Datenbank und keine Historie der Serverlast.</p>
+<h1>Was erhalten bleibt</h1><p>Sichere <code>config.yml</code> und <code>messages.yml</code>. Modus, Ein/Aus und persönlicher Warnschalter liegen im PersistentDataContainer der Minecraft-Spielerdaten unter dem Namensraum <code>servermonitor</code>; zugehörige Sicherungen umfassen daher auch <code>playerdata</code>.</p><p>Messwerte werden nicht in eine Datei oder Datenbank geschrieben. Ein Neustart beginnt einen neuen Verlauf. Beim Konfigurationsreload bleiben die neuesten Messpunkte bis zum neuen Limit erhalten.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1><p>Vor einem Update den Server stoppen, die JAR durch die passende Variante ersetzen und wieder starten. Deine <code>config.yml</code> bleibt erhalten.</p><p>Es gibt keinen Reload-Befehl. Nach einem Neustart schalten die Spieler ihre Anzeige wieder mit <code>/servermonitor</code> ein.</p>
+<h1>Einstellungen ändern und Updates einspielen</h1><p>Für Änderungen an Anzeige, Intervall, Warnungen oder Texten genügt <code>/servermonitor reload</code>. Prüfe die Rückmeldung und danach <code>/servermonitor diagnostics</code>. Reload setzt die Warnbeobachtung neu an und erhält bestehende Anzeigen sowie die neuesten Verlaufspunkte.</p><p>Eine neue JAR wird bei gestopptem Server durch die passende Plattformvariante ersetzt. Persönliche Einstellungen bleiben erhalten. Warnungen mit <code>/servermonitor alerts off</code> auszuschalten betrifft nur den eigenen Empfang, nicht das Serverlog oder andere Spieler.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Es erscheint keine Anzeige.</td><td>Den Befehl im Spiel ausführen und servermonitor.use prüfen. Erneutes Ausführen schaltet eine schon laufende Anzeige aus.</td></tr><tr><td>Die Anzeige verschwindet nach kurzer Zeit.</td><td>Prüfen, ob ein anderes Plugin dieselbe Actionbar benutzt. Zum Vergleich display-mode auf bossbar setzen und neu starten.</td></tr><tr><td>Der Chat wird mit Messwerten gefüllt.</td><td>update-interval-ticks erhöhen oder actionbar/bossbar wählen. Die Änderung braucht einen Neustart.</td></tr><tr><td>Der Heap-Wert passt nicht zur Prozessanzeige.</td><td>Die Werte messen Verschiedenes: Zum Prozess gehören unter anderem auch JVM und native Speicherbereiche.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
+<h1>Anzeige oder Messung prüfen</h1><div class="tbl"><table><thead><tr><th>Beobachtung</th><th>Prüfung</th></tr></thead><tbody><tr><td>Keine Anzeige.</td><td>Basisrecht und persönliche Ein/Aus-Wahl prüfen. <code>/servermonitor on</code> schaltet sie ausdrücklich ein.</td></tr><tr><td>Actionbar verschwindet.</td><td>Ein anderes Plugin kann dieselbe Actionbar benutzen. Mit <code>/servermonitor bossbar</code> vergleichen.</td></tr><tr><td>Zu viele Chat-Ausgaben.</td><td>Modus wechseln oder das Messintervall erhöhen und neu laden.</td></tr><tr><td>Keine Warnung trotz Einbruch.</td><td>Warnungen, Grenzwerte, Mindestdauer, <code>servermonitor.alerts</code> und persönlichen Schalter prüfen. Die TPS ist ein Mittelwert.</td></tr><tr><td>API-Messung ungültig.</td><td>Der fehlerhafte Messpunkt wird verworfen und der nächste erneut versucht. Log und Serverversion prüfen.</td></tr><tr><td>Reload scheitert.</td><td>Den konkreten YAML-/Wertefehler im Log korrigieren. Der vorherige Stand bleibt aktiv.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
@@ -654,6 +691,10 @@ python scripts/prepare-release.py</pre>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-2-0">v1.2.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Persönlicher Anzeigemodus und Ein/Aus bleiben in den Spielerdaten erhalten.</li><li>Momentaufnahme und begrenzter Verlauf mit TPS über 1/5/15 Minuten, MSPT, Heap, Spielerzahl und Laufzeit.</li><li>Konfigurierbare Lastwarnungen mit Mindestdauer, Wiederholungsabstand und Erholungsmeldung; persönlicher Warnschalter, Diagnose und vollständiger Reload.</li></ul>
+<p><strong>Update:</strong> Die bisherige config.yml bleibt verwendbar; fehlende Optionen erhalten ihre Vorgaben. messages.yml wird angelegt. Warnungen sind zunächst aus. Der Messverlauf liegt nur im Arbeitsspeicher und beginnt nach einem Neustart neu.</p>
 <h2 data-anchor="v1-1-1">v1.1.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul>

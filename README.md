@@ -1,4 +1,4 @@
-# ServerMonitor v1.1.1
+# ServerMonitor v1.2.0
 
 ServerMonitor zeigt dir Spielerzahl, TPS und belegten Java-Heap im Spiel. Du wählst zwischen Actionbar, Chat und Bossbar; jeder Spieler schaltet seine Anzeige selbst ein und aus.
 
@@ -13,11 +13,11 @@ Lege genau eine JAR in `plugins/` und starte den Server. Weitere Plugins sind ni
 
 ## Benutzen
 
-`/servermonitor` startet die Anzeige. Derselbe Befehl beendet sie wieder. Dafür brauchst du `servermonitor.use`; OPs haben das Recht standardmäßig.
+`/servermonitor` schaltet deine Anzeige ein oder aus. Mit `/servermonitor bossbar`, `actionbar` oder `chat` wählst du den Modus. Modus und Ein/Aus bleiben in deinen Spielerdaten erhalten. Das Basisrecht ist `servermonitor.use`; OPs haben es standardmäßig.
 
-In `plugins/ServerMonitor/config.yml` wählst du den Modus und den Abstand der Ausgaben. Die Vorgabe ist eine Actionbar alle zehn Ticks. Für den Chat empfiehlt sich ein größerer Abstand. Konfigurationsänderungen werden beim Neustart geladen.
+`/servermonitor once` liefert eine Momentaufnahme, auch in der Konsole. `/servermonitor history` fasst den begrenzten Verlauf zusammen. Er enthält TPS über 1, 5 und 15 Minuten, mittlere Tickzeit, Java-Heap, Spielerzahl und Laufzeit. Der Heap ist kein Maß für den gesamten Speicherverbrauch des Prozesses.
 
-Die TPS sind Papers Mittelwert über eine Minute. Der Heap-Wert zeigt Java-Objekte in MiB, nicht den gesamten Speicherverbrauch des Prozesses. Es wird keine Messhistorie gespeichert.
+In `config.yml` stellst du Abstand, Verlauf und Lastwarnungen ein; `messages.yml` enthält die Texte. Warnungen sind zunächst aus. `/servermonitor reload` übernimmt beide Dateien gemeinsam, `/servermonitor alerts on|off` ändert deinen persönlichen Warnempfang. Der Verlauf liegt im Arbeitsspeicher und beginnt nach einem Neustart neu.
 
 ## Nachlesen
 
@@ -25,7 +25,7 @@ Das [Handbuch](https://thelightrixx.github.io/ServerMonitor/) erklärt [Einstell
 
 ## Download und eigener Build
 
-Im [Release v1.1.1](https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.1.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v1.2.0](https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 
