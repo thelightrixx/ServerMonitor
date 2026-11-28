@@ -1,0 +1,4 @@
+# Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
+update-interval-ticks: 10
+# actionbar, chat oder bossbar; /servermonitor schaltet die Anzeige ein und aus.
+display-mode: actionbar

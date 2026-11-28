@@ -1,0 +1,16 @@
+name: ServerMonitor
+version: '${project.version}'
+main: de.lightrixx.servermonitor.ServerMonitorPlugin
+api-version: '${api.version}'
+commands:
+  servermonitor:
+    description: Aktiviert den Server-Monitor
+    usage: /servermonitor
+permissions:
+  servermonitor.use:
+    description: Erlaubt Spielern die Nutzung des Servermonitors
+    default: op
+
+authors: [lightrixx]
+folia-supported: false
+website: https://thelightrixx.github.io/ServerMonitor/
