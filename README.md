@@ -19,24 +19,34 @@ Lege genau eine JAR in `plugins/` und starte den Server. Weitere Plugins sind ni
 
 In `config.yml` stellst du Abstand, Verlauf und Lastwarnungen ein; `messages.yml` enthält die Texte. Warnungen sind zunächst aus. `/servermonitor reload` übernimmt beide Dateien gemeinsam, `/servermonitor alerts on|off` ändert deinen persönlichen Warnempfang. Der Verlauf liegt im Arbeitsspeicher und beginnt nach einem Neustart neu.
 
-## Updates
+## Betrieb und Updates
 
 `/servermonitor update check` prüft auf eine neue stabile Version; `status` zeigt den Stand. Mit `/servermonitor update apply confirm` wird die geprüfte JAR für den nächsten normalen Serverstart in Papers Update-Ordner gelegt. Die laufende JAR und die installierte Plattformvariante bleiben erhalten. Nötiges Recht: `servermonitor.update` (Standard: OP).
 
 Automatische Prüfungen und Update-Texte stehen in `config/updates.yml`. Diese Datei separat mit `/servermonitor update reload` neu laden. Der [Updateablauf im Handbuch](docs/index.html#/betrieb/plugin-updates) beschreibt Prüfung, Ordner und Fehlerfälle.
 
-Beim Start erscheint ein petrolfarbenes Banner mit Pluginversion und Plattform.
+<!-- SHARED:readme-update-note -->
+Lies vor einem Update den [Changelog](docs/index.html#/changelog). [Speicherung und Sicherungen](docs/index.html#/speicher) nennt die zusammengehörigen Daten; [Betrieb und Updates](docs/index.html#/betrieb) beschreibt Vorbereitung, Neustart und Wiederherstellung.
+<!-- /SHARED:readme-update-note -->
 
 ## Nachlesen
 
-Das [Handbuch](https://thelightrixx.github.io/ServerMonitor/) erklärt [Einstellungen](docs/index.html#/config-uebersicht), [Messwerte](docs/index.html#/funktionsweise) und [Fehlerbehebung](docs/index.html#/fehlerbehebung). Du kannst `docs/index.html` auch offline öffnen.
+Das [Online-Handbuch](https://thelightrixx.github.io/ServerMonitor/) enthält dieselben Inhalte wie die lokale Datei.
+
+<!-- SHARED:readme-help -->
+Die lokale Datei [docs/index.html](docs/index.html) enthält Inhalte, Suche, Schriften und Beispiele. Sie funktioniert offline und lässt sich über den Browser drucken. Downloads und externe Referenzen brauchen eine Internetverbindung.
+
+Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/index.html#/schnellstart), [Befehlen](docs/index.html#/befehle), [Berechtigungen](docs/index.html#/rechte), [Konfiguration](docs/index.html#/config-uebersicht), [Fehlerbehebung](docs/index.html#/fehlerbehebung) und [Entwicklung](docs/index.html#/projektstandard).
+<!-- /SHARED:readme-help -->
 
 ## Download und eigener Build
 
 Im [Release v1.2.1](https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
+<!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
+<!-- /SHARED:readme-build -->
 
 ## Lizenz
 
-Plugin und Quellcode: [MIT](LICENSE). Die Lizenzhinweise der Handbuchschriften liegen unter [docs/licenses/](docs/licenses/).
+Plugin und Quellcode: [MIT](LICENSE). Die Lizenzhinweise der Handbuchschriften liegen unter [docs/licenses/](docs/licenses/). Die vollständigen Texte sind im [Handbuch](docs/index.html#/lizenz) auch offline enthalten.

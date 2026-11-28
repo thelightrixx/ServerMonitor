@@ -29,7 +29,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ServerMonitor Handbuch</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23087784%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2024h8M14%2020v4M7%2013h3l2-5%204%209%202-4h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="Spielerzahl, TPS und Java-Heap im Chat, als Actionbar oder Bossbar. Deutsches Offline-Handbuch.">
+<meta name="description" content="ServerMonitor zeigt dir die Spielerzahl, die TPS der letzten Minute und den belegten Java-Heap. Du kannst die Werte in der Actionbar, im Chat oder in einer Bossbar anzeigen lassen. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
 </script>
@@ -324,6 +324,7 @@ details>div{padding:14px 18px 2px}
 .hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
 .hero-art .bs-chat em{font-style:normal;color:#ff5555}
 .hero-art .bs-chat b{font-weight:400;color:#fff}
+.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
 @container (min-width:560px){
   .hero{grid-template-columns:minmax(0,1fr) 244px;gap:28px}
 }
@@ -581,38 +582,120 @@ details>div{padding:14px 18px 2px}
 
 <!-- =============================== START =============================== -->
 
-<section class="page" data-id="ueberblick" data-title="Überblick" data-group="Start">
-<h1>ServerMonitor</h1><p class="lead">ServerMonitor zeigt dir die Spielerzahl, die TPS der letzten Minute und den belegten Java-Heap. Du kannst die Werte in der Actionbar, im Chat oder in einer Bossbar anzeigen lassen.</p><p>Jeder Spieler schaltet seine Anzeige selbst mit <code>/servermonitor</code> ein und aus. Dafür braucht er <code>servermonitor.use</code>.</p><p><a href="#/installation">Installation</a> · <a href="#/schnellstart">Erste Schritte</a> · <a href="#/befehle">Befehle</a></p><h2 data-anchor="offline-lesen">Das Handbuch benutzen</h2><p>Links wählst du ein Thema. Mit <kbd>Strg+K</kbd> oder <kbd>/</kbd> suchst du nach Befehlen und Einstellungen. Du kannst diese Datei auch ohne Internet öffnen und das ganze Handbuch über den Browser drucken.</p>
+<section class="page" data-id="ueberblick" data-anchor-aliases="offline-lesen:offline" data-group="Start" data-title="Überblick und Wegweiser">
+<h1>ServerMonitor Handbuch</h1>
+<p class="lead">ServerMonitor zeigt dir die Spielerzahl, die TPS der letzten Minute und den belegten Java-Heap. Du kannst die Werte in der Actionbar, im Chat oder in einer Bossbar anzeigen lassen.</p>
+<div class="hero"><div class="hero-copy"><p>Jeder Spieler schaltet seine Anzeige selbst mit <code>/servermonitor</code> ein und aus. Dafür braucht er <code>servermonitor.use</code>.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Erste Schritte</a></div></div><div class="hero-art" aria-hidden="true"><svg class="project-emblem" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#087784"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="15" rx="2"/><path d="M10 24h8M14 20v4M7 13h3l2-5 4 9 2-4h3"/></g></svg></div></div>
+<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v1.2.1 · Paper/Purpur</p>
+<!-- SHARED:overview-cards -->
+<h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
+<div class="cards">
+  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
+  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
+  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
+  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
+  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
+  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
+</div>
+<!-- /SHARED:overview-cards -->
+<!-- SHARED:navigation-help -->
+<h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
+<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
+<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
+<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<!-- /SHARED:navigation-help -->
+<h2 data-anchor="funktionen">Was ServerMonitor kann</h2>
+<ul>
+  <li><strong>Anzeige:</strong> <a href="#/funktionsweise">Spielerzahl, TPS und Java-Heap in Actionbar, Chat oder Bossbar lesen.</a></li>
+  <li><strong>Verlauf:</strong> <a href="#/befehle">Momentaufnahmen, Tickzeiten und den begrenzten Messverlauf abfragen.</a></li>
+  <li><strong>Warnungen:</strong> <a href="#/config-uebersicht">Lastwarnungen konfigurieren und den persönlichen Empfang schalten.</a></li>
+</ul>
+<!-- SHARED:wayfinder -->
+<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
+  <tbody>
+    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
+    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
+    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
+    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
+    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
+  </tbody>
+</table></div>
+<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
+<ul>
+  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
+  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
+</ul>
+<!-- /SHARED:wayfinder -->
+<!-- SHARED:offline-help -->
+<h2 data-anchor="offline">Offline lesen und drucken</h2>
+<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
+<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.2.1">Release v1.2.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.2.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.2.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation">
+<h1>Installation</h1>
+<p class="lead">Wähle die passende Plattformvariante und prüfe den Download, bevor du sie installierst.</p>
+<h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
+  <tbody>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/ServerMonitor/releases/download/v1.2.1/ServerMonitor-v1.2.1-paper-1.21.jar"><code>ServerMonitor-v1.2.1-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/ServerMonitor/releases/download/v1.2.1/ServerMonitor-v1.2.1-paper.jar"><code>ServerMonitor-v1.2.1-paper.jar</code></a></td></tr>
+  </tbody>
+</table></div>
+<p>Weitere Plugins sind nicht erforderlich. Installiere je Server genau eine Variante. Folia wird nicht unterstützt.</p>
+<h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/ServerMonitor/releases/download/v1.2.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>ServerMonitor-v1.2.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\ServerMonitor-v1.2.1-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum ServerMonitor-v1.2.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 ServerMonitor-v1.2.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+<h2 data-anchor="installieren">Installieren</h2>
+<ol><li>Server vollständig stoppen. Bei einer bestehenden Installation Plugin-Daten, Welten und Spielerdaten gemeinsam sichern.</li><li>Die passende JAR in <code>plugins/</code> legen. Bei einem Update die bisherige JAR ersetzen und keine zweite Variante daneben installieren.</li><li>Server normal starten und im Log die erfolgreiche Aktivierung prüfen.</li><li>Mit den Schritten im <a href="#/schnellstart">Schnellstart</a> das Verhalten und die benötigten <a href="#/rechte">Berechtigungen</a> prüfen.</li></ol>
+<p>Für bestehende Installationen gelten zusätzlich die <a href="#/betrieb">Update-Hinweise</a>. Hilfe bei Startfehlern steht unter <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Anzeige und Momentaufnahme</h1><p>Als OP kannst du sofort beginnen. Andere Nutzer brauchen <code>servermonitor.use</code>.</p><pre>/servermonitor
+<h1>Schnellstart</h1><p>Als OP kannst du sofort beginnen. Andere Nutzer brauchen <code>servermonitor.use</code>.</p><pre>/servermonitor
 /servermonitor bossbar
 /servermonitor once
 /servermonitor history
 /servermonitor off</pre><p>Der erste Befehl schaltet die Anzeige um. Ein Modusname schaltet diesen Modus ein; <code>off</code> beendet die Anzeige. Die persönliche Wahl bleibt beim Verlassen und nach einem Neustart erhalten. Mit <code>once</code> und <code>history</code> lässt sich der Server auch über die Konsole prüfen.</p>
 </section>
 
-<section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
+<section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Bedienung">
 <h1>Die Messwerte lesen</h1><p>TPS 1, 5 und 15 sind Papers Mittelwerte über die jeweilige Zahl von Minuten. Kurze Einbrüche wirken deshalb verzögert. MSPT ist die von Paper gemeldete mittlere Tickzeit in Millisekunden. Bei 20 TPS stehen je Tick ungefähr 50 ms zur Verfügung.</p><p>Heap zeigt belegte und maximal verfügbare Java-Objektspeicher in MiB. Dazu kommen Prozessspeicher wie native Bereiche und die JVM selbst. Spielerzahl und Laufzeit ergänzen die Momentaufnahme. Die Bossbar bildet die TPS der letzten Minute ab, mit 20 TPS als vollem Balken.</p><h2 data-anchor="anzeige">Persönliche Anzeige</h2><p>Jeder Spieler hat höchstens eine Anzeige. Ein Moduswechsel räumt die alte Bossbar oder Actionbar auf. Verlassen, Rechteverlust und Abschalten entfernen die laufende Anzeige. Ein gemeinsamer Taktgeber erfasst die Messwerte für alle Nutzer.</p><h2 data-anchor="verlauf">Begrenzter Verlauf</h2><p>Pro Messung wird ein Eintrag im Arbeitsspeicher behalten. Sobald <code>history-samples</code> erreicht ist, entfällt der älteste. <code>history</code> zeigt Zahl und Zeitspanne der Messpunkte, niedrigste TPS, mittlere MSPT und größten belegten Heap. Die Zeitspanne hängt vom Messintervall und tatsächlichen Servertempo ab.</p><h2 data-anchor="warnungen">Lastwarnungen</h2><p>Ein unterschrittener TPS-Wert oder eine überschrittene MSPT-/Heap-Grenze startet die gemeinsame Mindestdauer. Eine anhaltende Überschreitung löst die Warnung aus; weitere Meldungen warten den eingestellten Abstand ab. Sobald alle Grenzwerte wieder eingehalten sind, kann einmal eine Erholungsmeldung erscheinen. Die Warnungen werden geloggt und an berechtigte Spieler gesendet. Sie ersetzen keine Ursachenanalyse.</p>
 </section>
 
-<section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
-<h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor [on|off]</code></td><td>Anzeige umschalten oder ausdrücklich schalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor actionbar|chat|bossbar</code></td><td>Persönlichen Modus wählen und einschalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor once</code></td><td>Momentaufnahme; auch Konsole.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor history</code></td><td>Zusammenfassung des begrenzten Messverlaufs.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor alerts on|off</code></td><td>Persönlichen Warnempfang speichern.</td><td>servermonitor.use + servermonitor.alerts</td></tr><tr><td><code>/servermonitor reload</code></td><td>Einstellungen und Texte gemeinsam neu laden.</td><td>servermonitor.use + servermonitor.reload</td></tr><tr><td><code>/servermonitor diagnostics</code></td><td>Anzeigen, Verlauf und Messintervall prüfen.</td><td>servermonitor.use + servermonitor.diagnostics</td></tr><tr><td><code>/servermonitor version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>servermonitor.update</code></td></tr></tbody></table></div>
+<section class="page" data-id="befehle" data-title="Befehlsreferenz" data-group="Befehlsreferenz">
+<h1>Befehlsreferenz</h1>
+<!-- SHARED:command-syntax -->
+<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
+    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
+    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
+  </tbody>
+</table></div>
+<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
+<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th></tr></thead><tbody><tr><td><code>/servermonitor [on|off]</code></td><td>Anzeige umschalten oder ausdrücklich schalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor actionbar|chat|bossbar</code></td><td>Persönlichen Modus wählen und einschalten.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor once</code></td><td>Momentaufnahme; auch Konsole.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor history</code></td><td>Zusammenfassung des begrenzten Messverlaufs.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor alerts on|off</code></td><td>Persönlichen Warnempfang speichern.</td><td>servermonitor.use + servermonitor.alerts</td></tr><tr><td><code>/servermonitor reload</code></td><td>Einstellungen und Texte gemeinsam neu laden.</td><td>servermonitor.use + servermonitor.reload</td></tr><tr><td><code>/servermonitor diagnostics</code></td><td>Anzeigen, Verlauf und Messintervall prüfen.</td><td>servermonitor.use + servermonitor.diagnostics</td></tr><tr><td><code>/servermonitor version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>servermonitor.use</code></td></tr><tr><td><code>/servermonitor update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>servermonitor.update</code></td></tr></tbody></table></div>
 </section>
 
-<section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
-<h1>Permissions</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Basisrecht für Anzeige und Abfragen.</td></tr><tr><td><code>servermonitor.alerts</code></td><td>op</td><td>Lastwarnungen empfangen und persönlich schalten.</td></tr><tr><td><code>servermonitor.reload</code></td><td>op</td><td>Konfiguration und Nachrichten übernehmen.</td></tr><tr><td><code>servermonitor.diagnostics</code></td><td>op</td><td>Monitor-Betrieb prüfen.</td></tr><tr><td><code>servermonitor.admin</code></td><td>op</td><td>Bündelt die Monitorrechte.</td></tr></tbody></table></div>
-<p><code>servermonitor.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
-</section>
-
-<section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Messung, Anzeige und Warnungen</h1><p>Bearbeite <code>plugins/ServerMonitor/config.yml</code> und <code>messages.yml</code>. <code>/servermonitor reload</code> prüft beide Dateien vollständig. Bei einem Fehler bleibt der vorherige aktive Stand erhalten. Bestehende Zweizeilen-Konfigurationen bleiben verwendbar; neue Optionen erhalten ihre Vorgaben.</p><p><code>update-interval-ticks</code> erlaubt 1–72000 Ticks. Standard sind zehn Ticks, bei 20 TPS etwa eine halbe Sekunde. Für Chat-Ausgaben einen größeren Abstand wählen. Der Verlauf enthält 1–3600 Messpunkte. <code>show-on-join</code> ist die Vorgabe für Spieler ohne persönliche Ein/Aus-Wahl.</p><p>Warnungen sind zunächst deaktiviert. Die Vorgaben reagieren auf TPS unter 17,5, MSPT über 50 oder Heap über 90 Prozent, jeweils zehn Sekunden anhaltend. Zwischen Warnungen liegen mindestens 60 Sekunden. Alle Ausgaben unterstützen MiniMessage und die im Standard gezeigten Platzhalter.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
+<section class="page" data-id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration und Rechte">
+<h1>Dateien und Zuständigkeiten</h1><p>Bearbeite <code>plugins/ServerMonitor/config.yml</code> und <code>messages.yml</code>. <code>/servermonitor reload</code> prüft beide Dateien vollständig. Bei einem Fehler bleibt der vorherige aktive Stand erhalten. Bestehende Zweizeilen-Konfigurationen bleiben verwendbar; neue Optionen erhalten ihre Vorgaben.</p><p><code>update-interval-ticks</code> erlaubt 1–72000 Ticks. Standard sind zehn Ticks, bei 20 TPS etwa eine halbe Sekunde. Für Chat-Ausgaben einen größeren Abstand wählen. Der Verlauf enthält 1–3600 Messpunkte. <code>show-on-join</code> ist die Vorgabe für Spieler ohne persönliche Ein/Aus-Wahl.</p><p>Warnungen sind zunächst deaktiviert. Die Vorgaben reagieren auf TPS unter 17,5, MSPT über 50 oder Heap über 90 Prozent, jeweils zehn Sekunden anhaltend. Zwischen Warnungen liegen mindestens 60 Sekunden. Alle Ausgaben unterstützen MiniMessage und die im Standard gezeigten Platzhalter.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
 update-interval-ticks: 10
 # actionbar, chat oder bossbar; /servermonitor schaltet die Anzeige ein und aus.
 display-mode: actionbar
@@ -676,12 +759,17 @@ nachrichten:
   fehler: &#x27;&lt;red&gt;Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;</pre>
 </section>
 
+<section class="page" data-id="rechte" data-title="Berechtigungen" data-group="Konfiguration und Rechte">
+<h1>Berechtigungen</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Basisrecht für Anzeige und Abfragen.</td></tr><tr><td><code>servermonitor.alerts</code></td><td>op</td><td>Lastwarnungen empfangen und persönlich schalten.</td></tr><tr><td><code>servermonitor.reload</code></td><td>op</td><td>Konfiguration und Nachrichten übernehmen.</td></tr><tr><td><code>servermonitor.diagnostics</code></td><td>op</td><td>Monitor-Betrieb prüfen.</td></tr><tr><td><code>servermonitor.admin</code></td><td>op</td><td>Bündelt die Monitorrechte.</td></tr></tbody></table></div>
+<p><code>servermonitor.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
+</section>
+
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Was erhalten bleibt</h1><p>Sichere <code>config.yml</code> und <code>messages.yml</code>. Modus, Ein/Aus und persönlicher Warnschalter liegen im PersistentDataContainer der Minecraft-Spielerdaten unter dem Namensraum <code>servermonitor</code>; zugehörige Sicherungen umfassen daher auch <code>playerdata</code>.</p><p>Messwerte werden nicht in eine Datei oder Datenbank geschrieben. Ein Neustart beginnt einen neuen Verlauf. Beim Konfigurationsreload bleiben die neuesten Messpunkte bis zum neuen Limit erhalten.</p>
+<h1>Speicherung und Sicherungen</h1><p>Sichere <code>config.yml</code> und <code>messages.yml</code>. Modus, Ein/Aus und persönlicher Warnschalter liegen im PersistentDataContainer der Minecraft-Spielerdaten unter dem Namensraum <code>servermonitor</code>; zugehörige Sicherungen umfassen daher auch <code>playerdata</code>.</p><p>Messwerte werden nicht in eine Datei oder Datenbank geschrieben. Ein Neustart beginnt einen neuen Verlauf. Beim Konfigurationsreload bleiben die neuesten Messpunkte bis zum neuen Limit erhalten.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Einstellungen ändern und Updates einspielen</h1><p>Für Änderungen an Anzeige, Intervall, Warnungen oder Texten genügt <code>/servermonitor reload</code>. Prüfe die Rückmeldung und danach <code>/servermonitor diagnostics</code>. Reload setzt die Warnbeobachtung neu an und erhält bestehende Anzeigen sowie die neuesten Verlaufspunkte.</p><p>Eine neue JAR wird bei gestopptem Server durch die passende Plattformvariante ersetzt. Persönliche Einstellungen bleiben erhalten. Warnungen mit <code>/servermonitor alerts off</code> auszuschalten betrifft nur den eigenen Empfang, nicht das Serverlog oder andere Spieler.</p>
+<h1>Betrieb und Updates</h1><p>Für Änderungen an Anzeige, Intervall, Warnungen oder Texten genügt <code>/servermonitor reload</code>. Prüfe die Rückmeldung und danach <code>/servermonitor diagnostics</code>. Reload setzt die Warnbeobachtung neu an und erhält bestehende Anzeigen sowie die neuesten Verlaufspunkte.</p><p>Eine neue JAR wird bei gestopptem Server durch die passende Plattformvariante ersetzt. Persönliche Einstellungen bleiben erhalten. Warnungen mit <code>/servermonitor alerts off</code> auszuschalten betrifft nur den eigenen Empfang, nicht das Serverlog oder andere Spieler.</p>
 <h2 data-anchor="plugin-updates">Updates im Spiel oder über die Konsole</h2>
 <p>Mit <code>/servermonitor update check</code> suchst du nach einer neueren stabilen Version. <code>/servermonitor update status</code> zeigt die installierte, verfügbare und in dieser Sitzung vorbereitete Version. Ein Prüfergebnis gilt 15 Minuten. Erst <code>/servermonitor update apply confirm</code> lädt die gefundene JAR herunter.</p>
 <pre data-lang="cmd">/servermonitor update check
@@ -692,37 +780,7 @@ nachrichten:
 <p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
-<section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Anzeige oder Messung prüfen</h1><div class="tbl"><table><thead><tr><th>Beobachtung</th><th>Prüfung</th></tr></thead><tbody><tr><td>Keine Anzeige.</td><td>Basisrecht und persönliche Ein/Aus-Wahl prüfen. <code>/servermonitor on</code> schaltet sie ausdrücklich ein.</td></tr><tr><td>Actionbar verschwindet.</td><td>Ein anderes Plugin kann dieselbe Actionbar benutzen. Mit <code>/servermonitor bossbar</code> vergleichen.</td></tr><tr><td>Zu viele Chat-Ausgaben.</td><td>Modus wechseln oder das Messintervall erhöhen und neu laden.</td></tr><tr><td>Keine Warnung trotz Einbruch.</td><td>Warnungen, Grenzwerte, Mindestdauer, <code>servermonitor.alerts</code> und persönlichen Schalter prüfen. Die TPS ist ein Mittelwert.</td></tr><tr><td>API-Messung ungültig.</td><td>Der fehlerhafte Messpunkt wird verworfen und der nächste erneut versucht. Log und Serverversion prüfen.</td></tr><tr><td>Reload scheitert.</td><td>Den konkreten YAML-/Wertefehler im Log korrigieren. Der vorherige Stand bleibt aktiv.</td></tr></tbody></table></div>
-</section>
-
-<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
-<h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
-<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
-<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
-<h2 data-anchor="build-und-pruefung">Bauen</h2>
-<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
-<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
-<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
-<pre data-lang="shell">python scripts/check-standard.py
-python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p test_project_tools.py
-mvn -B -ntp clean verify
-python scripts/prepare-release.py</pre>
-<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
-<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
-<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
-<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
-<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
-<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
-</section>
-
-<section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
+<section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Betrieb">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v1-2-1">v1.2.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
@@ -746,14 +804,57 @@ python scripts/prepare-release.py</pre>
 <p><strong>Update:</strong> Bei gestopptem Server die bisherige JAR durch genau eine passende Variante ersetzen und neu starten. Vorhandene Daten und Konfiguration vorher sichern.</p>
 </section>
 
-<section class="page" data-id="lizenz" data-title="Lizenz" data-group="Projekt">
-<h1>Lizenz</h1>
-<p>Plugin und Quellcode stehen unter der MIT-Lizenz. Die Gestaltung und Handbuchoberfläche stammen aus PunishSystem. Eingebettete Poppins- und JetBrains-Mono-Schriften behalten ihre SIL-OFL-Lizenzhinweise.</p><pre>MIT License
+<section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Hilfe">
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Keine Anzeige.</td><td>Basisrecht und persönliche Ein/Aus-Wahl prüfen. <code>/servermonitor on</code> schaltet sie ausdrücklich ein.</td></tr><tr><td>Actionbar verschwindet.</td><td>Ein anderes Plugin kann dieselbe Actionbar benutzen. Mit <code>/servermonitor bossbar</code> vergleichen.</td></tr><tr><td>Zu viele Chat-Ausgaben.</td><td>Modus wechseln oder das Messintervall erhöhen und neu laden.</td></tr><tr><td>Keine Warnung trotz Einbruch.</td><td>Warnungen, Grenzwerte, Mindestdauer, <code>servermonitor.alerts</code> und persönlichen Schalter prüfen. Die TPS ist ein Mittelwert.</td></tr><tr><td>API-Messung ungültig.</td><td>Der fehlerhafte Messpunkt wird verworfen und der nächste erneut versucht. Log und Serverversion prüfen.</td></tr><tr><td>Reload scheitert.</td><td>Den konkreten YAML-/Wertefehler im Log korrigieren. Der vorherige Stand bleibt aktiv.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" data-id="faq" data-group="Hilfe" data-title="Häufige Fragen">
+<h1>Häufige Fragen</h1>
+<p class="lead">Antworten zu Benutzung und Betrieb. Für konkrete Fehlermeldungen nutze die <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
+<details><summary>Ist der Heap der gesamte Prozessspeicher?</summary><div><p>Nein. Der Heap enthält Java-Objekte. Weitere Speicherbereiche des Prozesses sind darin nicht enthalten.</p></div></details>
+<details><summary>Bleibt der Verlauf nach einem Neustart erhalten?</summary><div><p>Nein. Der Messverlauf liegt im Arbeitsspeicher. Persönlicher Anzeigemodus und Ein/Aus bleiben in den Spielerdaten erhalten.</p></div></details>
+<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Betrieb und Updates</a>.</p></div></details>
+</section>
+
+<!-- SHARED:development-guide -->
+<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
+<h1>Entwicklung</h1>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
+<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
+<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
+<h2 data-anchor="build-und-pruefung">Bauen</h2>
+<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
+<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
+<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
+<pre data-lang="shell">python scripts/check-standard.py
+python scripts/check-version.py
+python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp clean verify
+python scripts/prepare-release.py</pre>
+<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
+<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
+<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
+<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
+<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
+</section>
+<!-- /SHARED:development-guide -->
+
+<section class="page" data-id="lizenz" data-group="Projekt" data-title="Lizenzen">
+<h1>Lizenzen</h1>
+<p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
+<h2 data-anchor="plugin">Plugin und Quellcode</h2>
+<p>Plugin und Quellcode stehen unter der <a href="licenses/PROJECT.txt">MIT-Lizenz</a>. Maßgeblich ist die Datei <code>LICENSE</code> im Repository.</p>
+<details data-anchor="vollstaendige-pluginlizenz"><summary>Vollständige MIT-Lizenz</summary><div><pre class="license-text" data-source="LICENSE">MIT License
 
 Copyright (c) 2026 lightrixx (de.lightrixx)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the &quot;Software&quot;), to deal
+of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -762,14 +863,236 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+</pre></div></details>
+<!-- SHARED:interface-license -->
+<h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
+<p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>
+<details data-anchor="vollstaendige-vorlagenlizenz"><summary>Vollständige Lizenz der Handbuchvorlage</summary><div><pre class="license-text" data-source="docs/licenses/PunishSystem-MIT.txt">MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<!-- /SHARED:interface-license -->
+<!-- SHARED:font-licenses -->
+<h2 data-anchor="schriften">Schriften</h2>
+<p>Poppins und JetBrains Mono sind in die HTML-Datei eingebettet. Beide stehen unter der SIL Open Font License 1.1. Ihre Lizenzhinweise sind auch unter <code>docs/licenses/</code> enthalten.</p>
+<details data-anchor="vollstaendige-schriftlizenzen"><summary>Vollständige Schriftlizenzen</summary><div>
+<h3 data-anchor="poppins">Poppins</h3>
+<pre class="license-text" data-source="docs/licenses/Poppins-OFL.txt">Copyright 2014-2019 Indian Type Foundry (info@indiantypefoundry.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre>
+<h3 data-anchor="jetbrains-mono">JetBrains Mono</h3>
+<pre class="license-text" data-source="docs/licenses/JetBrainsMono-OFL.txt">Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</div></details>
+<!-- /SHARED:font-licenses -->
 </section>
 
   </main>
@@ -893,7 +1216,7 @@ SOFTWARE.
     }
     return out + esc(line.slice(last));
   }
-  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal' };
+  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal', powershell: 'PowerShell' };
 
   function copyText(text, btn) {
     function done() {
@@ -941,6 +1264,11 @@ SOFTWARE.
   });
   var byId = {};
   pages.forEach(function (p) { byId[p.id] = p; });
+  pages.forEach(function (p) {
+    (p.el.getAttribute('data-aliases') || '').split(/\s+/).forEach(function (alias) {
+      if (alias) byId[alias] = p;
+    });
+  });
 
   pages.forEach(function (p) {
     var used = {};
@@ -1166,6 +1494,17 @@ SOFTWARE.
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
+    if (anchor && !findAnchor(p.el, anchor)) {
+      (p.el.getAttribute('data-anchor-aliases') || '').split(/\s+/).some(function (entry) {
+        var pair = entry.split(':');
+        if (pair[0] !== anchor || pair.length !== 2) return false;
+        anchor = pair[1];
+        return true;
+      });
+    }
+    if (p.id !== id || anchor !== (parts[1] ? dec(parts[1]) : '')) {
+      history.replaceState(null, '', '#/' + p.id + (anchor ? '/' + anchor : ''));
+    }
     if (p !== current) {
       current = p;
       document.title = (p.id === 'ueberblick' ? projectName + ' Handbuch' : p.title + ' | ' + projectName + ' Handbuch');
