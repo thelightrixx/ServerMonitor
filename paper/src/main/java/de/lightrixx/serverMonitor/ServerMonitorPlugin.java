@@ -27,8 +27,7 @@ public final class ServerMonitorPlugin extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         try {
-            settings = MonitorEinstellungen.lesen(getConfig().getInt("update-interval-ticks", 10),
-                    getConfig().getString("display-mode", "actionbar"));
+            settings = MonitorKonfiguration.laden(new java.io.File(getDataFolder(), "config.yml"));
         } catch (IllegalArgumentException error) {
             getSLF4JLogger().error("Ungültige ServerMonitor-Konfiguration.", error);
             getServer().getPluginManager().disablePlugin(this);

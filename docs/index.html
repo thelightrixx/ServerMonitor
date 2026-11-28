@@ -28,6 +28,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ServerMonitor Handbuch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23087784%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2024h8M14%2020v4M7%2013h3l2-5%204%209%202-4h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="description" content="Spielerzahl, TPS und Java-Heap im Chat, als Actionbar oder Bossbar. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
@@ -531,6 +532,24 @@ details>div{padding:14px 18px 2px}
 .wk-result.error{color:var(--danger)}
 .plot-plan{display:block;width:100%;height:auto}
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+
+/* Projektfarben: gleiche Oberfläche, eigener Akzent je Plugin. */
+:root[data-project="PunishSystem"]{--accent:#d62a1d;--accent-ink:#b51f14;--accent-soft:#fdeceb;--link:#b51f14;--focus:#b51f14}
+:root[data-project="PunishSystem"][data-theme="dark"]{--accent:#ff6c5d;--accent-ink:#ff8e81;--accent-soft:#2c1714;--link:#ff8e81;--focus:#ff8e81;--chrome-active:#2c1714}
+:root[data-project="EasySpawners"]{--accent:#99620a;--accent-ink:#805000;--accent-soft:#fff3d6;--link:#805000;--focus:#805000}
+:root[data-project="EasySpawners"][data-theme="dark"]{--accent:#e9b74e;--accent-ink:#f5cd7a;--accent-soft:#302510;--link:#f5cd7a;--focus:#f5cd7a;--chrome-active:#302510}
+:root[data-project="FakeName"]{--accent:#7544bd;--accent-ink:#6630a6;--accent-soft:#f2eafd;--link:#6630a6;--focus:#6630a6}
+:root[data-project="FakeName"][data-theme="dark"]{--accent:#ac8bed;--accent-ink:#c2a6f5;--accent-soft:#291d3b;--link:#c2a6f5;--focus:#c2a6f5;--chrome-active:#291d3b}
+:root[data-project="ItemLock"]{--accent:#2563b3;--accent-ink:#184e91;--accent-soft:#e8f1fd;--link:#184e91;--focus:#184e91}
+:root[data-project="ItemLock"][data-theme="dark"]{--accent:#75b2ff;--accent-ink:#9cc8ff;--accent-soft:#17283e;--link:#9cc8ff;--focus:#9cc8ff;--chrome-active:#17283e}
+:root[data-project="RulesBook"]{--accent:#b34b0b;--accent-ink:#923c08;--accent-soft:#fff0e7;--link:#923c08;--focus:#923c08}
+:root[data-project="RulesBook"][data-theme="dark"]{--accent:#ffab72;--accent-ink:#ffc49e;--accent-soft:#362216;--link:#ffc49e;--focus:#ffc49e;--chrome-active:#362216}
+:root[data-project="ServerMonitor"]{--accent:#087784;--accent-ink:#08616c;--accent-soft:#e5f6f8;--link:#08616c;--focus:#08616c}
+:root[data-project="ServerMonitor"][data-theme="dark"]{--accent:#58d1df;--accent-ink:#88e1eb;--accent-soft:#102e33;--link:#88e1eb;--focus:#88e1eb;--chrome-active:#102e33}
+:root[data-project="SimplePlots"]{--accent:#187850;--accent-ink:#12613f;--accent-soft:#e8f5ee;--link:#12613f;--focus:#12613f}
+:root[data-project="SimplePlots"][data-theme="dark"]{--accent:#67d6a0;--accent-ink:#86e3b5;--accent-soft:#112a20;--link:#86e3b5;--focus:#86e3b5;--chrome-active:#112a20}
+:root[data-project="VcExtension"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
+:root[data-project="VcExtension"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
 </style>
 </head>
 <body>
@@ -541,8 +560,8 @@ details>div{padding:14px 18px 2px}
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Navigation öffnen" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
-  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#d62a1d"/><text x="14" y="20" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">S</text></svg>ServerMonitor <small>Handbuch</small></button>
-  <span class="ver">v1.1.0</span>
+  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#087784"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="15" rx="2"/><path d="M10 24h8M14 20v4M7 13h3l2-5 4 9 2-4h3"/></g></svg>ServerMonitor <small>Handbuch</small></button>
+  <span class="ver">v1.1.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -563,103 +582,90 @@ details>div{padding:14px 18px 2px}
 <!-- =============================== START =============================== -->
 
 <section class="page" data-id="ueberblick" data-title="Überblick" data-group="Start">
-<h1>Überblick</h1>
-<p class="lead">Spielerzahl, TPS und Java-Heap im Chat, als Actionbar oder Bossbar.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Einrichten</a><a class="hero-action" href="#/befehle">Befehle</a></div><h2>Erste Schritte</h2><p>Installations- und Versionshinweise zuerst lesen. Die Befehlsreferenz und die vollständige Standardkonfiguration beschreiben den vorliegenden Quellstand.</p><h2 data-anchor="offline">Offline lesen</h2><p>Diese HTML-Datei kann direkt im Browser geöffnet werden. Suche mit Strg+K oder /, Navigation, Farbschema, Schriften und Druckansicht funktionieren ohne Internet. Externe Download- und Quellcode-Links benötigen eine Verbindung.</p>
+<h1>ServerMonitor</h1><p class="lead">ServerMonitor zeigt dir die Spielerzahl, die TPS der letzten Minute und den belegten Java-Heap. Du kannst die Werte in der Actionbar, im Chat oder in einer Bossbar anzeigen lassen.</p><p>Jeder Spieler schaltet seine Anzeige selbst mit <code>/servermonitor</code> ein und aus. Dafür braucht er <code>servermonitor.use</code>.</p><p><a href="#/installation">Installation</a> · <a href="#/schnellstart">Erste Schritte</a> · <a href="#/befehle">Befehle</a></p><h2 data-anchor="offline-lesen">Das Handbuch benutzen</h2><p>Links wählst du ein Thema. Mit <kbd>Strg+K</kbd> oder <kbd>/</kbd> suchst du nach Befehlen und Einstellungen. Du kannst diese Datei auch ohne Internet öffnen und das ganze Handbuch über den Browser drucken.</p>
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation und Voraussetzungen</h1>
-<p>Download: <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.1.0">Release v1.1.0</a>. Installiere genau eine passende Datei in den <code>plugins/</code>-Ordner des Backends.</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.1.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.1.0-paper.jar</code></td></tr></tbody></table></div><p>Keine zusätzlichen Pflichtplugins. Keine optionalen Plugin-Abhängigkeiten. Folia wird nicht unterstützt.</p><h2>Download prüfen</h2><p><code>SHA256SUMS.txt</code> aus demselben Release laden und den Hash mit dem Eintrag für die gewählte JAR vergleichen.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 &quot;ServerMonitor-v1.1.0-paper.jar&quot;
-# Linux: sha256sum DATEI.jar
-# macOS: shasum -a 256 DATEI.jar</pre><ol><li>Server stoppen und vorhandene Plugin-Daten und Welten sichern.</li><li>Alte Plugin-JAR ersetzen; keine zweite Plattformvariante danebenlegen.</li><li>Server regulär starten und Konsole auf Fehler prüfen.</li><li>Rechte vergeben und mit einem Testspieler prüfen.</li></ol>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/ServerMonitor/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>ServerMonitor-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>ServerMonitor-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Schnellstart</h1>
-<p>Nach Installation und Rechtevergabe mit einem Testspieler prüfen:</p><pre data-lang="cmd">/servermonitor
-/servermonitor</pre><p>Die Wirkung anschließend prüfen und Teständerungen wieder aufheben. Für die Anzeige genügt das eigene Spielerkonto; Voice-Aktionen nur mit einem geeigneten Testaccount ausführen.</p>
+<h1>Die Anzeige einschalten</h1><p>Als OP kannst du die Anzeige direkt im Spiel starten. Andere Spieler brauchen <code>servermonitor.use</code>:</p><pre data-lang="cmd">/servermonitor</pre><p>Standardmäßig erscheinen die Werte in der Actionbar. Führe denselben Befehl noch einmal aus, um die Anzeige zu beenden. Nach dem Verlassen oder einem Serverneustart musst du sie erneut einschalten.</p>
 </section>
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
-<h1>Funktionsweise</h1>
-<p><code>/servermonitor</code> schaltet die persönliche Anzeige ein und aus. Angezeigt werden aktuelle Spielerzahl, der echte Ein-Minuten-TPS-Mittelwert von Paper und belegter Java-Heap in MiB. Heap ist kein Maß für den gesamten Speicherverbrauch des Serverprozesses.</p>
-<p><code>display-mode</code> akzeptiert <code>actionbar</code>, <code>chat</code> und <code>bossbar</code>. Das Aktualisierungsintervall liegt zwischen 1 und 72000 Ticks. Die Vorgabe sind 10 Ticks. 20 Ticks entsprechen bei vollem Servertakt etwa einer Sekunde. Der Chatmodus kann viele Nachrichten erzeugen; dafür ein größeres Intervall wählen.</p>
-<p>Pro Spieler läuft höchstens ein Anzeigeauftrag. Beim Ausschalten, Verlassen des Servers, Rechteentzug oder Deaktivieren des Plugins endet die Anzeige. Die Bossbar begrenzt ihren Fortschritt auf den Bereich 0 bis 1. Ungültige Konfigurationswerte deaktivieren das Plugin mit einer Fehlermeldung.</p>
+<h1>Die Werte lesen</h1><p><strong>Spieler</strong> ist die aktuelle Zahl der verbundenen Spieler. <strong>TPS</strong> ist Papers Mittelwert über eine Minute. Der Wert zeigt deshalb kurze Einbrüche verzögert. <strong>Heap</strong> bezeichnet den belegten Speicher der Java-Objekte in MiB, nicht den gesamten Speicherverbrauch des Serverprozesses.</p><p>Für die Bossbar wird die TPS auf einen Fortschritt von 0 bis 1 begrenzt. Die Farbe wechselt je nach TPS zwischen Grün, Gelb und Rot.</p><h2 data-anchor="anzeige">Eine Anzeige pro Spieler</h2><p>Ein erneuter Befehl beendet die laufende Anzeige. Sie wird auch entfernt, wenn der Spieler den Server verlässt, sein Nutzungsrecht verliert oder das Plugin deaktiviert wird. Die Messwerte werden nicht gespeichert.</p>
 </section>
 
-<section class="page" data-id="befehle" data-title="Befehlsreferenz" data-group="Nutzung">
-<h1>Befehlsreferenz</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Verwendung</th><th>Aufgabe</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor</code></td><td>Aktiviert den Server-Monitor</td><td>Im Befehl geprüft; siehe Rechte.</td></tr></tbody></table></div>
+<section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
+<h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/servermonitor</code></td><td>Schaltet deine persönliche Anzeige ein oder aus. Nur im Spiel; keine Argumente.</td><td><code>servermonitor.use</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
-<p>Rechte auf dem Backend vergeben. <code>op</code> bedeutet standardmäßig Operatoren, <code>true</code> alle Spieler, <code>false</code> nur ausdrückliche Vergabe.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Erlaubt Spielern die Nutzung des Servermonitors</td></tr></tbody></table></div>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>servermonitor.use</code></td><td>op</td><td>Erlaubt Spielern die Nutzung des Servermonitors</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1>
-<p>Die Datei <code>plugins/ServerMonitor/config.yml</code> wird beim ersten Start angelegt. Vor Änderungen sichern und den Server regulär neu starten, sofern unten kein Reload-Befehl genannt ist.</p><pre data-lang="yaml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
+<h1>Konfiguration</h1><p>In <code>plugins/ServerMonitor/config.yml</code> wählst du die Anzeige für alle Nutzer. <code>display-mode</code> erlaubt <code>actionbar</code>, <code>chat</code> oder <code>bossbar</code>. Änderungen werden beim nächsten Serverstart geladen.</p><p><code>update-interval-ticks</code> legt den Abstand zwischen zwei Ausgaben fest: 1 bis 72000 Ticks, standardmäßig 10. Bei 20 TPS entsprechen 20 Ticks einer Sekunde. Wähle im Chatmodus einen größeren Abstand, damit er den Chat nicht mit Messwerten füllt. Ungültige Werte verhindern den Plugin-Start; der Grund steht im Log.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Aktualisierung auf dem Serverthread, 1 bis 72000 Ticks. 20 Ticks entsprechen etwa einer Sekunde.
 update-interval-ticks: 10
 # actionbar, chat oder bossbar; /servermonitor schaltet die Anzeige ein und aus.
 display-mode: actionbar</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1>
-<p>Nur config.yml ist dauerhaft. Aktivierte Anzeigen, Messwerte und Bossbars werden nicht gespeichert; nach einem Neustart startet jeder Spieler die Anzeige erneut.</p>
+<h1>Speicherung und Sicherungen</h1><p>Nur <code>plugins/ServerMonitor/config.yml</code> muss gesichert werden. Messwerte und eingeschaltete Anzeigen sind vorübergehend. Es gibt keine Datenbank und keine Historie der Serverlast.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1>
-<p>Für Updates die passende Plattform-JAR aus demselben stabilen Release verwenden, Prüfsumme vergleichen, Daten sichern und den Server regulär neu starten. Laufende JARs nicht ersetzen und keine zweite Variante parallel installieren.</p><p>Nur config.yml ist dauerhaft. Aktivierte Anzeigen, Messwerte und Bossbars werden nicht gespeichert; nach einem Neustart startet jeder Spieler die Anzeige erneut.</p><h2>Reload</h2><p>Es gibt keinen Plugin-Reload-Befehl. Konfigurationsänderungen nach einem regulären Neustart übernehmen.</p>
+<h1>Betrieb und Updates</h1><p>Vor einem Update den Server stoppen, die JAR durch die passende Variante ersetzen und wieder starten. Deine <code>config.yml</code> bleibt erhalten.</p><p>Es gibt keinen Reload-Befehl. Nach einem Neustart schalten die Spieler ihre Anzeige wieder mit <code>/servermonitor</code> ein.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1>
-<div class="tbl"><table><thead><tr><th>Problem</th><th>Prüfung</th></tr></thead><tbody><tr><td>Plugin startet nicht</td><td>Java-Version, Minecraft-Version, gewählte JAR und erforderliche Plugins prüfen. Den ersten Fehler im Startlog lesen.</td></tr><tr><td>Befehl ohne Wirkung</td><td>Backend-Rechte und Spielerkontext prüfen; mit den dokumentierten Beispielen beginnen.</td></tr><tr><td>Verhalten nach Update abweichend</td><td>Nur eine Plugin-JAR installiert? Datenordner erhalten? Alle beteiligten Plugins kompatibel?</td></tr></tbody></table></div><p>Für einen Fehlerbericht Versionen, reproduzierbare Schritte, erwartete und tatsächliche Wirkung sowie bereinigte Logs angeben. Keine Zugangsdaten veröffentlichen.</p>
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Es erscheint keine Anzeige.</td><td>Den Befehl im Spiel ausführen und servermonitor.use prüfen. Erneutes Ausführen schaltet eine schon laufende Anzeige aus.</td></tr><tr><td>Die Anzeige verschwindet nach kurzer Zeit.</td><td>Prüfen, ob ein anderes Plugin dieselbe Actionbar benutzt. Zum Vergleich display-mode auf bossbar setzen und neu starten.</td></tr><tr><td>Der Chat wird mit Messwerten gefüllt.</td><td>update-interval-ticks erhöhen oder actionbar/bossbar wählen. Die Änderung braucht einen Neustart.</td></tr><tr><td>Der Heap-Wert passt nicht zur Prozessanzeige.</td><td>Die Werte messen Verschiedenes: Zum Prozess gehören unter anderem auch JVM und native Speicherbereiche.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
 </section>
 
-<section class="page" data-id="projektstandard" data-title="Projektstandard und Entwicklung" data-group="Projekt">
-<h1>Projektstandard und Entwicklung</h1>
-
-<p>Aufbau, Werkzeuge, Handbuch und Veröffentlichungsregeln folgen PunishSystem. Fachliche Unterschiede und zusätzliche Speicher- oder Protokollmodule bleiben erhalten. Die Hauptnummer gehört zum jeweiligen Plugin.</p>
-<h2>Verbindliche Ablage</h2>
-<div class="tbl"><table><thead><tr><th>Pfad</th><th>Zuständigkeit</th></tr></thead><tbody>
-<tr><td><code>common/</code></td><td>Gemeinsamer Kern, Modelle, Regeln und serverfreie Tests.</td></tr>
-<tr><td>paper, paper-1.21</td><td>Plattformadapter und separat gegen die passende API geprüfte JARs.</td></tr>
-<tr><td><code>scripts/</code></td><td>Build, explizite Versionierung, Projektmanifest, Handbuch- und Artefaktprüfungen.</td></tr>
-<tr><td><code>docs/index.html</code></td><td>Deutsches Offline-Handbuch; dieselbe Navigation, Suche, Typografie, Druckansicht und Farbschema wie PunishSystem.</td></tr>
-<tr><td><code>.tools/</code>, <code>target/</code>, <code>dist/</code></td><td>Ignorierte lokale Werkzeuge, Buildausgaben und geprüfte Übergabedateien.</td></tr>
-<tr><td><code>AGENTS.md</code></td><td>Lokale Agentenregeln; bewusst nicht im Repository.</td></tr>
-</tbody></table></div>
-<h2>Build und Prüfung</h2>
-<pre data-lang="shell">build_all_jars.bat nobump ci
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
-mvn -B -ntp clean verify
+<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
+<h1>Entwicklung</h1>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
+<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
+<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
+<h2 data-anchor="build-und-pruefung">Bauen</h2>
+<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
+<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
+<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
+<pre data-lang="shell">python scripts/check-standard.py
 python scripts/check-version.py
 python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp clean verify
 python scripts/prepare-release.py</pre>
-<p>Zum Bauen JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer verwenden. Der Windows-Einstieg kann Maven nach <code>.tools/</code> laden und prüft dessen SHA-512. Der Java-Bytecode zielt auf Java 21. Paper 26.1 benötigt zur Laufzeit Java 25; Paper 1.21.8 benötigt Java 21. Builds ändern keine Versionen oder Quellen.</p>
-<h2>Versionen und Releases</h2>
-<p>Stabile Versionen heißen <code>vMajor.Minor.Patch</code>. Patch ist die Vorgabe für Korrekturen, Kompatibilität, interne Verbesserungen und kleine Erweiterungen. Minor ist für umfassende Änderungen oder größere Funktionspakete vorgesehen; Patch wird dann auf null gesetzt. Neue Hauptnummern und inkompatible Änderungen werden vorher geklärt. Reine Dokumentationsänderungen brauchen keine neue Plugin-Version.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment minor</pre>
-<p>Nach einer expliziten Versionsänderung README, Handbuch und Changelog inhaltlich aktualisieren. Ein Changelog-Eintrag enthält Version, Datum, belegte Änderungen und nötige Update-Schritte. Alle Module und Plugin-Metadaten tragen dieselbe Version.</p>
-<p>GitHub Actions prüft jeden Push auf <code>main</code> unter Linux und Windows. Nach erfolgreichen Builds und erfolgreicher Pages-Veröffentlichung genau diesen Commit mit der vollständigen Version taggen. Erst der Tag-Push erstellt den stabilen Release. JARs und <code>SHA256SUMS.txt</code> nach Veröffentlichung erneut prüfen. Bestehende Versionen und Tags bleiben unverändert.</p>
-<p>Release-Dateien heißen <code>Projekt-Version-Modul.jar</code>, lokale Kopien <code>Projekt-Version-(Modul).jar</code>. Die vollständige Liste steht in <code>scripts/project.json</code>. <code>dist/</code> enthält zusätzlich Release-Text und einen maschinenlesbaren Prüfbericht. Serverinstallation und Neustart sind ein eigener Arbeitsschritt.</p>
-<h2>Gemeinsamen Standard pflegen</h2><p>Änderungen an gemeinsamen Werkzeugen oder der Handbuchoberfläche zuerst in PunishSystem umsetzen. <code>python scripts/sync-standard.py --check</code> prüft die Geschwisterprojekte; <code>--write</code> überträgt die geprüfte Vorlage und erneuert das Prüfsummenmanifest. Plugin-Inhalte, Versionsnummern, Modul-POMs und projektspezifische Handbuchwerkzeuge bleiben dabei erhalten. Jedes Repository lässt sich weiterhin separat mit <code>python scripts/check-standard.py</code> prüfen.</p><h2>Grenzen der automatischen Prüfung</h2>
-<p>Kompilierung, serverfreie Tests und JAR-Prüfungen belegen API-Kompatibilität und geprüfte Regeln. Sie ersetzen keinen Spielertest auf beiden Servervarianten. Vor dem Produktiveinsatz insbesondere Plugin-Abhängigkeiten, vorhandene Daten, Rechte, Neustart und Updatepfade auf einer getrennten Testinstanz prüfen.</p>
-
+<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
+<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
+<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
+<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
+<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-1-1">v1.1.1</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul>
+<li><code>config.yml</code> wird jetzt vollständig gelesen und auf die erwarteten Werttypen geprüft. Defektes YAML und falsche Typen führen zu einer Fehlermeldung statt zu still verwendeten Vorgabewerten.</li>
+<li>Zu große Intervalle werden vor der Umwandlung geprüft und können nicht durch einen Zahlenüberlauf gültig erscheinen.</li>
+<li>Handbuch und README erklären die Messwerte und die drei Anzeigearten mit passenden Beispielen.</li>
+</ul>
+<p><strong>Update:</strong> Die passende JAR bei gestopptem Server ersetzen. Die vorhandene <code>config.yml</code> bleibt erhalten. Falls der Start einen Konfigurationsfehler meldet, den genannten Wert korrigieren; Intervalle sind ganze Zahlen von 1 bis 72000.</p>
 <h2 data-anchor="v1-1-0">v1.1.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
-<ul><li>Projektstruktur, Agentenregeln, Build-, Versions-, Test- und Veröffentlichungsabläufe an PunishSystem angeglichen.</li><li>Handbuchoberfläche mit Navigation, Suche, Farbschema, Druckansicht und eingebetteten Offline-Schriften vereinheitlicht.</li><li>JAR-Prüfungen für Plugin-Identität, Version, Einstiegsklasse, Java-Bytecode und Plattform sowie SHA-256-Prüfsummen vereinheitlicht.</li><li>Stabile Version mit eigener Hauptnummer; getrennte Paper-JARs für Minecraft 1.21.8 und 26.1.</li><li>Gemeinsamer Kern und Plattformadapter werden zusammen mit identischer Plugin-Version gebaut.</li><li>Nicht kompilierbare Ausgabe repariert; echte TPS statt Spawnintervallen. Anzeige als Actionbar, Chat oder Bossbar.</li><li>Erneuter Befehl beendet die Anzeige; pro Spieler nur ein Auftrag. Aufträge und Bossbars werden beim Verlassen und Abschalten entfernt. Ungültige Intervalle und Anzeigen werden abgewiesen.</li></ul>
-<h3>Update-Hinweise</h3><p>Genau eine passende Paper-JAR installieren: paper-1.21 für Minecraft 1.21.8 mit Java 21, paper für Minecraft 26.1 mit Java 25. Alte Plugin-JAR entfernen, Datenordner und Welten sichern und regulär neu starten. Keine zweite Variante parallel installieren.</p>
-
+<ul><li>Getrennte JARs für Paper 1.21.8 und 26.1.</li><li>Die Anzeige verwendet Papers TPS-Mittelwert und den belegten Java-Heap. Actionbar, Chat und Bossbar sind auswählbar.</li><li>Ein erneuter Befehl beendet die persönliche Anzeige. Beim Verlassen und Abschalten werden Aufgaben und Bossbars entfernt.</li></ul>
+<p><strong>Update:</strong> Bei gestopptem Server die bisherige JAR durch genau eine passende Variante ersetzen und neu starten. Vorhandene Daten und Konfiguration vorher sichern.</p>
 </section>
 
 <section class="page" data-id="lizenz" data-title="Lizenz" data-group="Projekt">
@@ -1063,12 +1069,22 @@ SOFTWARE.
     var moved = {
       'installation/updates-einspielen': 'betrieb/updates-einspielen',
       'ueberblick/voraussetzungen': 'installation/voraussetzungen',
-      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge'
+      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge',
+      'ueberblick/erste-schritte': 'schnellstart',
+      'ueberblick/offline': 'ueberblick/offline-lesen',
+      'betrieb/reload': 'betrieb',
+      'changelog/update-hinweise': 'changelog',
+      'changelog/v4-5-2': 'changelog/v4-5-1'
     };
-    if (moved[id + '/' + anchor]) {
+    var original = byId[id];
+    if (moved[id + '/' + anchor] && (!original || !findAnchor(original.el, anchor))) {
       var destination = moved[id + '/' + anchor];
-      history.replaceState(null, '', '#/' + destination);
-      parts = destination.split('/'); id = parts[0]; anchor = parts[1];
+      var nextParts = destination.split('/');
+      var nextPage = byId[nextParts[0]];
+      if (nextPage && (!nextParts[1] || findAnchor(nextPage.el, nextParts[1]))) {
+        history.replaceState(null, '', '#/' + destination);
+        id = nextParts[0]; anchor = nextParts[1] || '';
+      }
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
@@ -1142,6 +1158,7 @@ SOFTWARE.
   function plain(el) {
     var c = el.cloneNode(true);
     $$('.code-head, .chips, .hash, .shot, svg, .crumb, .pager, .page-toc, .command-tools, #commandEmpty, #changelogEmpty, .hero-art, .hero-actions, .cmd-card > header', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    $$('p, li, td, th, h1, h2, h3, summary, pre', c).forEach(function (n) { n.appendChild(document.createTextNode(' ')); });
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   function h2Title(ch) {
